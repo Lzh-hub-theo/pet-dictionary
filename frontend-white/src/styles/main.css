@@ -1,0 +1,218 @@
+:root {
+  /* 主色调 - 浅蓝系 */
+  --bg-primary: #EEF4FA;
+  --bg-card: #FFFFFF;
+  --bg-hover: #E3EDF6;
+  --bg-input: #F2F7FC;
+
+  /* 强调色 - 海洋蓝 */
+  --accent-primary: #3A7BD5;
+  --accent-light: #BDD4F0;
+  --accent-hover: #2E68B8;
+
+  /* 辅助色 - 珊瑚橘 */
+  --accent-secondary: #E8896A;
+  --accent-secondary-light: #FDE8E0;
+
+  /* 类型标签色 */
+  --tag-cat: #E8943A;
+  --tag-cat-bg: #FFF3E0;
+  --tag-dog: #3A7BD5;
+  --tag-dog-bg: #E8F0FB;
+
+  /* 文字色 */
+  --text-primary: #2B3A4E;
+  --text-secondary: #7B8FA6;
+  --text-placeholder: #B0C0D2;
+  --text-inverse: #FFFFFF;
+
+  /* 边框 */
+  --border-light: #DDE7F0;
+  --border-medium: #C5D3E2;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 3px rgba(42, 80, 130, 0.05), 0 1px 2px rgba(42, 80, 130, 0.03);
+  --shadow-md: 0 4px 12px rgba(42, 80, 130, 0.07), 0 1px 4px rgba(42, 80, 130, 0.04);
+  --shadow-lg: 0 8px 24px rgba(42, 80, 130, 0.09), 0 2px 8px rgba(42, 80, 130, 0.04);
+  --shadow-card-hover: 0 8px 28px rgba(58, 123, 213, 0.12), 0 2px 8px rgba(42, 80, 130, 0.04);
+
+  /* 圆角 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* 过渡 */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* 字体 */
+  --font-display: 'DM Serif Display', 'Noto Serif SC', Georgia, serif;
+  --font-body: 'Nunito', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* 间距 */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* 容器 */
+  --container-max: 1200px;
+  --header-height: 64px;
+}
+
+/* 全局重置 */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* 背景纹理 - 细微的点阵 */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle, #b8cce0 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+  border: none;
+  outline: none;
+  background: none;
+}
+
+input, textarea, select {
+  font-family: var(--font-body);
+  outline: none;
+  border: none;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* 页面过渡动画 */
+.page-enter-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.page-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* 通用工具类 */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.fade-up {
+  animation: fadeUp 0.5s var(--transition-slow) both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 骨架屏动画 */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-input) 25%, var(--border-light) 50%, var(--bg-input) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
